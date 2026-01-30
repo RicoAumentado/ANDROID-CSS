@@ -2,10 +2,19 @@ package com.example.androidcss.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// SkillBoost CSS Design System Colors
+val DeepNavyBlue = Color(0xFF0B1221)
+val NeonCyan = Color(0xFF22D3EE)
+val Magenta = Color(0xFFD946EF)
+val SemiTransparentDarkBlue = Color(0xFF1E293B)
+val White = Color(0xFFFFFFFF)
+val Grey300 = Color(0xFFD1D5DB)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Gradient Colors
+val CyanMagentaGradient = androidx.compose.ui.graphics.Brush.linearGradient(
+    colors = listOf(NeonCyan, Magenta)
+)
+
+val PinkPurpleGradient = androidx.compose.ui.graphics.Brush.linearGradient(
+    colors = listOf(Magenta, Color(0xFF9333EA))
+)
