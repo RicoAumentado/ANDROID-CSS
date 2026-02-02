@@ -105,15 +105,6 @@ fun DashboardScreen(navController: NavController) {
             Spacer(modifier = Modifier.height(16.dp))
 
             DashboardCard(
-                title = "COC2 SIMULATOR",
-                subtitle = "Network setup practice",
-                icon = Icons.Default.SettingsEthernet,
-                onClick = { navController.navigate("coc2-simulator") }
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            DashboardCard(
                 title = "CERTIFICATES",
                 subtitle = "Your achievements",
                 icon = Icons.Default.EmojiEvents,

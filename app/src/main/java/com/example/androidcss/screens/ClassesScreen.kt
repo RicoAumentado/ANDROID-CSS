@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -22,7 +23,7 @@ import com.example.androidcss.ui.theme.*
 val classesList = listOf(
     "COC1 - Install & Configure Systems",
     "COC2 - Configuring Computer Systems and Network",
-    "COC3 - Setup Computer Client & Server",
+    "COC3 Setup",
     "COC4 - Maintain Computer Systems and Networks"
 )
 
@@ -72,7 +73,14 @@ fun ClassesScreen(navController: NavController) {
                 items(classesList) { className ->
                     ClassItemCard(
                         className = className,
-                        onClick = { /* Navigate to class details */ }
+                        onClick = {
+                            when {
+                                className.startsWith("COC3 Setup") -> {
+                                    navController.navigate("windows-server-manager")
+                                }
+                                // Add navigation for other classes as needed
+                            }
+                        }
                     )
                 }
             }
@@ -88,7 +96,7 @@ fun ClassItemCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(70.dp),
+            .wrapContentHeight(), // Allow dynamic height based on content
         shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = SemiTransparentDarkBlue
@@ -100,7 +108,7 @@ fun ClassItemCard(
     ) {
         Row(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
@@ -110,7 +118,9 @@ fun ClassItemCard(
                 color = White,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
+                maxLines = 2, // Allow up to 2 lines for longer text
+                overflow = TextOverflow.Ellipsis // Add ellipsis if still too long
             )
             
             Icon(

@@ -33,8 +33,8 @@ fun SkillBoostNavigation(
         composable("profile") {
             ProfileScreen(navController = navController)
         }
-        composable("coc2-simulator") {
-            Coc2SimulatorScreen(navController = navController)
+        composable("windows-server-manager") {
+            WindowsServerSimulatorScreen(navController = navController)
         }
     }
 }
